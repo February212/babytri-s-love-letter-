@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trista's pretty letter 🖤</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(to top right, #ffc9de, #ffd1dc);
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    #content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 5;
+    }
+
+    .question {
+      font-size: 2.5rem;
+      color: black; /* text color black */
+      text-shadow: 1px 1px 2px #ff69b4;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: showQuestion 2s forwards;
+      padding: 20px;
+      max-width: 90%;
+    }
+
+    @keyframes showQuestion {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .heart {
+      width: 20px;
+      height: 20px;
+      background-color: black;
+      position: absolute;
+      top: 100%;
+      transform: rotate(-45deg);
+      animation: floatUp 8s linear infinite;
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background-color: black;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        top: 100%;
+        opacity: 0;
+        transform: translateX(0) translateY(0) rotate(-45deg) scale(0.5);
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        top: -10%;
+        transform: translateX(0) translateY(-100vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .final {
+      font-size: 3rem;
+      color: black;
+      text-shadow: 2px 2px 8px red;
+      opacity: 0;
+      transform: scale(0);
+      animation: finalReveal 2s forwards;
+      animation-delay: 2s;
+      text-align: center;
+    }
+
+    @keyframes finalReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .sticker {
+      width: 150px;
+      height: 150px;
+      margin-top: 20px;
+      animation: popSticker 1s ease forwards;
+      opacity: 0;
+      object-fit: contain;
+    }
+
+    @keyframes popSticker {
+      to {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    .hidden { display: none; }
+
+    button {
+      margin-top: 30px;
+      padding: 10px 30px;
+      background: #ff4d6d;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 10px #ff8fa3;
+      transition: transform 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="content">
+    <div class="question" id="question"></div>
+    <img src="" class="sticker hidden" id="sticker" />
+    <div class="final hidden" id="final">Babyru adores you, he loves you, he craves you, he wants you, he wishes for you, he wants you to be his and only his, forever n ever, for how long that will be,he wants your pretty hand to kiss when times are well..and to hold it tightly when times are scary, he also wants you to know that no matter what happens, there's always going to be a place for you in my heart and a way to get out of any situation we might encounter, so if you ever feel down, don't worry, I'm right here, next to you, in your heart and in your mind, ready to make everything better when the world feels like shit.</div>
+    <button id="nextBtn">Next</button>
+  </div>
+
+<script>
+  const questions = [
+    "Hey there, pretty girl trista!This is you,my princess, and this is our pretty..well..love story <3..we have met on the date of 19th january 2025..and its been a blissful journey, you're trully more than i could ever ask for 🌸",
+    "I want to make you smile every day! Yknow..but i also want to make you cry, but only tears of joy..i think you deserve that, and i want to be the one to give it to you, i want to be the one to make you feel loved and cherished every single day of your life..i want to be the one to make you feel like the most special person in the world, because that's how i see you",
+    "I'd love to give you endless cuddles and kisses, honestly, i want to be the one to hold you close and make you feel safe and loved, in the past year and 2 months and 7 days, you've gave me nothing but joy, and even if you've made me cry a little, it was because i care so much about you, and we might have our ups and downs..",
+    "But in the end..we always figure them out and find our way to walk on the same path together..as you said, even if the road seems wary and the street lights start to fade away..we hold eachother hands and walk ahead, not knowing what the future holds for us, but because of you,i can proudly walk ahead without looking back, because all i want to do is make memories with you and store them in a little book..",
+    "That's why you're the best, and i know you don't think so sometimes..i know sometimes you feel like you're not good enough for me, but i'll always make sure to remind you, who you are and where you stand, because baby, you're at the top of my hearts hierarchy, and oh boy you have me wrapped around your finger, my beautiful trista..i trully love you infinitely and indubitably."
+  ];
+
+  const stickers = [
+    "/1.png",
+    "/2.png",
+    "/3.png",
+    "/4.gif",
+    "/5.png"
+  ];
+
+  let step = 0;
+  const questionEl = document.getElementById('question');
+  const stickerEl = document.getElementById('sticker');
+  const finalEl = document.getElementById('final');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function showStep() {
+    if (step < questions.length) {
+      questionEl.textContent = questions[step];
+      stickerEl.src = stickers[step];
+      stickerEl.classList.remove('hidden');
+    } else {
+      questionEl.classList.add('hidden');
+      stickerEl.classList.add('hidden');
+      finalEl.classList.remove('hidden');
+      nextBtn.style.display = 'none';
+    }
+    step++;
+  }
+
+  nextBtn.addEventListener('click', showStep);
+
+  // Start with first question
+  showStep();
+
+  // Generate multiple hearts dynamically
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    heart.style.animationDelay = (Math.random() * 5) + 's';
+    document.body.appendChild(heart);
+    
+  }
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
